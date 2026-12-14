@@ -1,0 +1,124 @@
+{
+  "job": {
+    "id": "corridor",
+    "case": "corridor",
+    "fps": 24,
+    "N": 216,
+    "dur": 9.0,
+    "source_group": "corridor",
+    "split": "demo",
+    "manifest": {
+      "PersonA": null,
+      "PersonB": null
+    },
+    "source": {
+      "width": 1280,
+      "height": 720,
+      "num_frames": 216,
+      "duration_seconds": 9.0,
+      "fps_num": 24,
+      "fps_den": 1
+    }
+  },
+  "scene": {
+    "PersonA": {
+      "position": "PersonA is positioned on the left side of the split screen, centered near 25% of the image width.",
+      "appearance": "PersonA is positioned on the left side of the split screen, centered near 25% of the image width. PersonA has a clean-shaven young face, curly dark hair, and wears a light blue collared shirt.",
+      "voice": "PersonA speaks in a slightly higher-pitched male voice with a calm, pleading timbre, delivering short lines at a measured pace.",
+      "events": [
+        [
+          0.0,
+          "PersonA stands facing screen right, listening with a neutral expression, eyes fixed on PersonB, body remaining still within the left frame."
+        ],
+        [
+          4.5,
+          "PersonA's mouth opens slightly in a quiet reaction while still facing screen right, with subtly raised eyebrows and unchanged posture."
+        ],
+        [
+          6.0,
+          "PersonA lowers his head, looking downward, then raises it again to face screen right toward PersonB with a neutral gaze."
+        ],
+        [
+          7.5,
+          "PersonA opens his mouth as if speaking, leaning slightly forward toward screen right while maintaining eye contact with PersonB."
+        ]
+      ]
+    },
+    "PersonB": {
+      "position": "PersonB is positioned on the right side of the split screen, centered near 75% of the image width.",
+      "appearance": "PersonB is positioned on the right side of the split screen, centered near 75% of the image width. PersonB has a balding head with gray hair at the sides, a mustache, and wears a green sweater over a checkered collared shirt.",
+      "voice": "PersonB speaks in a mid-range male voice with a calm, steady timbre, maintaining a moderate pace across longer sentences.",
+      "events": [
+        [
+          0.0,
+          "PersonB faces screen left, talking with shifting gaze and raised eyebrows, his head moving slightly as he speaks."
+        ],
+        [
+          4.0,
+          "PersonB raises his right hand to his chest while continuing to face screen left, eyebrows raised, holding the gesture briefly."
+        ],
+        [
+          5.5,
+          "PersonB lowers his hand from his chest, holding his gaze toward screen left with a calmer, steady expression."
+        ],
+        [
+          7.0,
+          "PersonB keeps facing screen left, listening with a steady gaze and slight head movements as PersonA begins to speak."
+        ]
+      ]
+    },
+    "setting": "The scene is an indoor corridor with doors lining a hallway, presented in a split-screen layout. Warm, dim lighting fills the space, and the quiet atmosphere carries only a faint ambient room tone.",
+    "sounds": [],
+    "review": [
+      "Both faces are clearly visible with no occlusion. The video is silent, so voice qualities and the provided speech timings could not be verified against audible audio."
+    ]
+  },
+  "binding": {
+    "speech": [
+      [
+        0.16,
+        2.72,
+        "PersonB",
+        "You know, I'm as disappointed as you are, if not more so.",
+        "Initial face binding at 0.32 confirms PersonB; independent recovers leading 'You know' at 0.16–0.32; energy burst 0.06–2.68 with PersonB mouth active."
+      ],
+      [
+        3.12,
+        5.6,
+        "PersonB",
+        "I could have been spending the rest of my vacation reading mystery novels.",
+        "Initial face binding confirms PersonB; energy burst 3.14–5.52 with PersonB mouth active; continuous with prior turn."
+      ],
+      [
+        6.56,
+        7.36,
+        "PersonA",
+        "Okay, maybe they're back.",
+        "Initial face binding at 6.56 confirms PersonA; energy burst 6.8–8.12 with PersonA mouth active."
+      ],
+      [
+        7.52,
+        8.96,
+        "PersonA",
+        "Just call again, please.",
+        "Initial face binding confirms PersonA; energy continues through 8.12 with PersonA mouth; final burst 8.52–9.0 aligns with 'please' at 8.4–8.96."
+      ]
+    ],
+    "voices": {
+      "PersonA": "A slightly higher-pitched male voice with a calm, pleading timbre.",
+      "PersonB": "A mid-range male voice with a calm, steady timbre."
+    },
+    "review": [
+      "The leading 'You know' at 0.16–0.32 is recovered from independent alignment but absent from the primary ASR; timing is tight against the first energy burst onset at 0.06.",
+      "The gap between 5.6 and 6.56 (roughly 1 second) has no energy burst; a brief non-verbal pause or breath is possible but no speech is recoverable.",
+      "The final energy burst 8.52–9.0 reaches the clip edge at 9.0; 'please' may be slightly truncated but no additional word is evident.",
+      "PersonA mouth coverage in the final burst is low (fraction 0.83, peak opening 3); speaker attribution relies on initial face binding and continuity rather than strong mouth evidence.",
+      "Faint ambient music noted by independent hearing could slightly inflate energy tails but does not alter word boundaries.",
+      "The opening fragment 'You know' in PersonB's first line is present in the current transcript but absent from the ASR output; it is unclear whether this was captured by ASR or added from another source.",
+      "PersonB's second line ends with 'mystery novels' in the current transcript but 'mystery' is not confirmed by ASR; the full phrase may be correct but is unverified.",
+      "PersonA's final line is punctuated as one sentence ('Just call again, please.') in the current transcript but split into two utterances ('Just call again. Please.') in the omni source; the boundary between the two is uncertain.",
+      "The voice_estimate and other_voice_estimate disagree on PersonA's age and tone quality (calm/pleading vs. strained/urgent); the correct characterization is uncertain."
+    ]
+  },
+  "lang": "English"
+}

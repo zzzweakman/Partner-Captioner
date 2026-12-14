@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>走廊对话 · Partner Captioner</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--a:#006b5e;--b:#a64a09;--line:#dce3e5;--sub:#506470}
+body{margin:0;background:#f2f6f7;color:#142f39;font:16px/1.55 system-ui,sans-serif}
+main,header div{width:min(1240px,94%);margin:auto}
+header{background:#142f39;color:white}header div,section,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header div{height:62px}header b{font-size:20px}header span{color:#9ce8d5;font-size:14px}
+h1{font-size:26px;margin:20px 0 16px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+article,aside,details{background:white;border-radius:14px;border:1px solid var(--line);padding:18px}
+video{display:block;width:100%;background:#13262e;border-radius:9px;aspect-ratio:16/9}
+button{border:0;font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #316bbc;outline-offset:1px}
+.meta{margin:12px 0 18px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.meta button{padding:4px 10px;background:#edf2f3;border-radius:6px;font-size:14px}
+.meta button:hover{background:#dee7e9}
+.track{display:flex;align-items:center;font-size:14px;gap:2px;margin:8px 0}
+.track b{min-width:70px}
+.track div{display:flex;width:100%;gap:2px}
+.track button{background:var(--wash);color:var(--ink);padding:6px 0;border-radius:5px;font-size:14px;font-weight:bold}
+.track button.active,.track button:hover{background:var(--ink);color:white}
+.a{--ink:var(--a);--wash:#d6f2eb}
+.b{--ink:var(--b);--wash:#ffe5cd}
+.track b,.motion b,.word b{color:var(--ink)}
+.motion p{font-size:15px;margin:6px 0 0;min-height:3em}
+.motion{margin-bottom:16px}
+h2{font-size:17px;border-top:1px solid var(--line);margin:0;padding:13px 0 9px}
+small{font-size:13px;color:var(--sub)}
+.word{display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:9px 12px;width:100%;text-align:left;margin:5px 0;font-size:14px}
+.word.active,.word:hover{background:var(--wash);border-color:var(--ink)}
+.word span{font-size:12px;color:var(--sub)}
+details{margin:18px 0 35px}summary{font-weight:bold;cursor:pointer}
+#global{white-space:pre-line;max-width:95ch}
+#status{font-size:14px;color:var(--sub)}
+@media(max-width:850px){.grid{grid-template-columns:1fr}article,aside,details{padding:12px}header span{font-size:12px}header b{font-size:16px}h1{font-size:22px}.motion p{min-height:initial}}
+</style>
+</head>
+<body>
+<header><div><b>Partner Captioner</b><span>Global + Event　/　自动草稿</span></div></header>
+<main>
+<section><h1>走廊里的对话</h1><small>近景样例 · 24 fps · 9 秒</small></section>
+<div class="grid">
+<article>
+<video id="clip" controls playsinline preload="auto" aria-label="左侧 PersonA，右侧 PersonB 的对话"></video>
+<div class="meta">
+  <div><button id="back">← 上一帧</button> <button id="next">下一帧 →</button></div>
+  <output id="time"></output>
+</div>
+<div id="tracks"></div>
+<p id="status">加载标注中…</p>
+</article>
+<aside>
+<div id="motions"></div>
+<h2>对白与说话人复核</h2>
+<div id="words"></div>
+</aside>
+</div>
+<details><summary>查看完整 Global 描述</summary><p id="global" lang="en"></p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const clip=$("clip");
+async function read(name) {
+  const response=await fetch(name);
+  if (!response.ok) throw new Error(name);
+  return response.json();
+}
+async function load() {
+  const [d,review]=await Promise.all([read("corridor.global_event.jsonl"),read("corridor_proposals.json")]);
+  // Serve this small clip as a Blob so seeking also works with static servers without HTTP ranges.
+  const media=await fetch("corridor.mp4");
+  if(!media.ok) throw new Error("corridor.mp4");
+  clip.src=URL.createObjectURL(await media.blob());
+  await new Promise((resolve,reject)=>{clip.onloadedmetadata=resolve;clip.onerror=reject;});
+  const n=d.source.num_frames, fps=d.source.fps_num/d.source.fps_den;
+  const frame=()=>Math.min(n-1,Math.floor(clip.currentTime*fps+1e-5));
+  function jump(t){clip.pause();clip.currentTime=t;sync();}
+  function step(delta){jump((Math.max(0,Math.min(n-1,frame()+delta))+.5)/fps);}
+  $("back").onclick=()=>step(-1);
+  $("next").onclick=()=>step(1);
+  $("global").textContent=d.global.text;
+  const tracks=[];
+  for (const [person,events] of Object.entries(d.events)) {
+    const cls=person==="PersonA"?"a":"b";
+    const line=document.createElement("div");
+    line.className="track "+cls;
+    const label=document.createElement("b");
+    label.textContent=person;
+    const buttons=document.createElement("div");
+    line.append(label,buttons);
+    $("tracks").append(line);
+    const block=document.createElement("div");
+    block.className="motion "+cls;
+    const title=document.createElement("b"), text=document.createElement("p");
+    text.lang="en";
+    block.append(title,text);
+    $("motions").append(block);
+    events.forEach((e,i)=>{
+      const b=document.createElement("button");
+      b.title=e.text;
+      b.textContent=i+1;
+      b.setAttribute("aria-label",person+" "+e.text);
+      b.style.flex=String(e.end_frame_exclusive-e.start_frame);
+      b.onclick=()=>jump((e.start_frame+.5)/fps);
+      buttons.append(b);
+      tracks.push({e,b,person,text,title});
+    });
+  }
+  const turns=review.turns.map(r=>{
+    const b=document.createElement("button");
+    b.className="word "+(r.original==="PersonA"?"a":"b");
+    const who=document.createElement("b"), info=document.createElement("span");
+    who.textContent=r.original;
+    info.textContent="　"+r.start_seconds.toFixed(2)+"–"+r.end_seconds.toFixed(2)+" s　"+
+      (r.status==="agrees"?"声画支持":"待复核");
+    b.append(who,info,document.createElement("br"),r.text);
+    b.onclick=()=>jump(r.start_seconds+.01);
+    $("words").append(b);
+    return {b,r};
+  });
+  $("status").textContent="点击色块或对白定位。每人一条动作轨，色块宽度表示事件时长。帧序号从 0 开始。";
+  let prev=-1;
+  function sync() {
+    const k=frame();
+    if(k!==prev){
+      $("time").textContent="帧 "+k+" / "+(n-1)+"　"+clip.currentTime.toFixed(2)+" s";
+      for(const {e,b,person,text,title} of tracks) {
+        const on=k>=e.start_frame && k<e.end_frame_exclusive;
+        b.classList.toggle("active",on);
+        if(on){
+          title.textContent=person+"　"+e.start_seconds.toFixed(2)+"–"+e.end_seconds.toFixed(2)+" s";
+          text.textContent=e.text;
+        }
+      }
+      prev=k;
+    }
+    for(const {b,r} of turns) b.classList.toggle("active",clip.currentTime>=r.start_seconds && clip.currentTime<r.end_seconds);
+  }
+  function tick(){sync();if(!clip.paused)requestAnimationFrame(tick);}
+  clip.addEventListener("play",tick);
+  for(const event of ["timeupdate","seeked","pause"]) clip.addEventListener(event,sync);
+  sync();
+}
+load().catch(()=>{$("status").textContent="请在仓库根目录运行 python3 -m http.server 8766 --bind 127.0.0.1 --directory examples，再打开 http://127.0.0.1:8766/。";});
+</script>
+</body>
+</html>

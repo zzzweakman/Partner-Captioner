@@ -1,0 +1,127 @@
+{
+  "source_id": "corridor",
+  "case": "corridor",
+  "group": "inference",
+  "turns": [
+    {
+      "segment_id": "u_01",
+      "text": "You know, I'm as disappointed as you are, if not more so.",
+      "start_seconds": 0.16,
+      "end_seconds": 2.72,
+      "original": "PersonB",
+      "suggested": "PersonB",
+      "visible": {
+        "PersonA": 1,
+        "PersonB": 1
+      },
+      "scores": {
+        "PersonA": -6.301,
+        "PersonB": 3.609
+      },
+      "winner": "PersonB",
+      "support": 1,
+      "method": "clear",
+      "eligible": true,
+      "comparable": true,
+      "voice_matches": {
+        "PersonB": {
+          "index": 1,
+          "similarity": 0.6569
+        }
+      },
+      "silent_crop": null,
+      "changed": false,
+      "status": "agrees"
+    },
+    {
+      "segment_id": "u_02",
+      "text": "I could have been spending the rest of my vacation reading mystery novels.",
+      "start_seconds": 3.12,
+      "end_seconds": 5.6,
+      "original": "PersonB",
+      "suggested": "PersonB",
+      "visible": {
+        "PersonA": 1,
+        "PersonB": 1
+      },
+      "scores": {
+        "PersonA": -4.765,
+        "PersonB": 3.744
+      },
+      "winner": "PersonB",
+      "support": 0.984,
+      "method": "clear",
+      "eligible": true,
+      "comparable": true,
+      "voice_matches": {
+        "PersonB": {
+          "index": 0,
+          "similarity": 0.6569
+        }
+      },
+      "silent_crop": null,
+      "changed": false,
+      "status": "agrees"
+    },
+    {
+      "segment_id": "u_03",
+      "text": "Okay, maybe they're back.",
+      "start_seconds": 6.56,
+      "end_seconds": 7.36,
+      "original": "PersonA",
+      "suggested": "PersonA",
+      "visible": {
+        "PersonA": 0.45,
+        "PersonB": 1
+      },
+      "scores": {
+        "PersonA": -0.74,
+        "PersonB": -2.685
+      },
+      "winner": "PersonA",
+      "support": 0.5,
+      "method": "keep",
+      "eligible": false,
+      "comparable": true,
+      "voice_matches": {
+        "PersonB": {
+          "index": 1,
+          "similarity": 0.2193
+        }
+      },
+      "silent_crop": null,
+      "changed": false,
+      "status": "needs_review"
+    },
+    {
+      "segment_id": "u_04",
+      "text": "Just call again, please.",
+      "start_seconds": 7.52,
+      "end_seconds": 8.96,
+      "original": "PersonA",
+      "suggested": "PersonA",
+      "visible": {
+        "PersonA": 1,
+        "PersonB": 1
+      },
+      "scores": {
+        "PersonA": 0.164,
+        "PersonB": -3.06
+      },
+      "winner": "PersonA",
+      "support": 0.5,
+      "method": "keep",
+      "eligible": true,
+      "comparable": true,
+      "voice_matches": {
+        "PersonB": {
+          "index": 1,
+          "similarity": 0.0447
+        }
+      },
+      "silent_crop": null,
+      "changed": false,
+      "status": "needs_review"
+    }
+  ]
+}

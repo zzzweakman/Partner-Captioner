@@ -1,0 +1,30 @@
+{
+  "lr/LICENSE": {
+    "url": "https://raw.githubusercontent.com/Junhua-Liao/LR-ASD/1b6dcd2d8fc2895683de6508ec6294ec47d388ca/LICENSE",
+    "sha256": "1ea9714e15424fb28d551675751172ba635b45c9d137a203a9988937e8215931"
+  },
+  "lr/model/Classifier.py": {
+    "url": "https://raw.githubusercontent.com/Junhua-Liao/LR-ASD/1b6dcd2d8fc2895683de6508ec6294ec47d388ca/model/Classifier.py",
+    "sha256": "76d6e0c24a30c216482acc66bc2447b9f3cc86649a842b0c2ae36a646912e0b9"
+  },
+  "lr/model/Encoder.py": {
+    "url": "https://raw.githubusercontent.com/Junhua-Liao/LR-ASD/1b6dcd2d8fc2895683de6508ec6294ec47d388ca/model/Encoder.py",
+    "sha256": "4d3b03584c6329b5710488cd35192e41ea42e48eb3d5a91afe81a1bedecfe493"
+  },
+  "lr/model/Model.py": {
+    "url": "https://raw.githubusercontent.com/Junhua-Liao/LR-ASD/1b6dcd2d8fc2895683de6508ec6294ec47d388ca/model/Model.py",
+    "sha256": "7c2225fd03b4de081d2b01463d626371b4c344d72d990daaa47f9e5a2abe6682"
+  },
+  "lr/weight/pretrain_AVA.model": {
+    "url": "https://raw.githubusercontent.com/Junhua-Liao/LR-ASD/1b6dcd2d8fc2895683de6508ec6294ec47d388ca/weight/pretrain_AVA.model",
+    "sha256": "85e6c77fc981595234790d1e128ebb60352d37726b2445e0ef8891e2512fe9e3"
+  },
+  "voice.onnx": {
+    "url": "https://huggingface.co/Wespeaker/wespeaker-resnet34-LM/resolve/f0c48c298fd835726c27956a5d617bad7115627e/voxceleb_resnet34_LM.onnx?download=true",
+    "sha256": "7bb2f06e9df17cdf1ef14ee8a15ab08ed28e8d0ef5054ee135741560df2ec068"
+  },
+  "yunet.onnx": {
+    "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+    "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  }
+}

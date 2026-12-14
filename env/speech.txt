@@ -1,0 +1,14 @@
+--extra-index-url https://download.pytorch.org/whl/cu129
+torch==2.10.0+cu129
+transformers==4.57.6
+numpy==2.5.4
+accelerate==1.12.0
+scipy==1.18.1
+qwen-asr==0.0.6
+librosa==1.0.1
+opencv-contrib-python==5.1.0.95
+mediapipe==1.2.3
+soundfile==0.14.0
+av==19.0.2
+torchvision==0.25.0+cu129
+qwen-omni-utils==0.0.9

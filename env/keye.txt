@@ -1,0 +1,8 @@
+# Use an existing NV24.04 PyTorch image with flash-attn, see docs/environment.md.
+transformers==4.52.4
+numpy==1.24.4
+accelerate==1.7.0
+keye-vl-utils==1.5.2
+decord==0.6.0
+av==14.4.0
+librosa==0.10.1

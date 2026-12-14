@@ -1,0 +1,12 @@
+# Install causal-conv1d separately after torch, see docs/environment.md.
+--extra-index-url https://download.pytorch.org/whl/cu129
+torch==2.10.0+cu129
+transformers==5.2.0
+numpy==2.5.4
+accelerate==1.16.0
+torchvision==0.25.0+cu129
+librosa==1.0.1
+soundfile==0.14.0
+torchcodec==0.10.0+cu129
+flash-linear-attention==0.4.2
+fla-core==0.4.2
